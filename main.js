@@ -1,5 +1,5 @@
 var typed = new Typed(".text", {
-    strings: ["Web Designer", "Frontend Developer", "Freelancer"],
+    strings: ["AI/ML Enthusiast", "Web Developer", "Programmer"],
     typeSpeed: 100,
     backSpeed: 100,
     backDelay: 1000,
