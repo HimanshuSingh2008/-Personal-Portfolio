@@ -58,7 +58,7 @@ body
     width: 100%;
     justify-content: space-between;
     height: 100vh;
-    background: url(/Personal/wallpaer.png) no-repeat;
+    background: url("wallpaer.png") no-repeat;
     background-size: cover;
     background-position: center;
     display: flex;
@@ -671,78 +671,6 @@ body
     resize: none;
     height: 220px;
 }
-.contact-form form .send {
-    display: inline-block;
-    padding: 14px 60px;
-    background: #0ef; /* 🔸 change this to your desired color */
-    border-radius: 40px;
-    font-size: 18px;
-    color: #ffffff; /* text color */
-    letter-spacing: 1px;
-    text-decoration: none;
-    font-weight: 600;
-    opacity: 0;
-    animation: slideTop 1s ease forwards;
-    animation-delay: 2s;
-    box-shadow: 0 0 10px #0ef, 0 0 40px #0ef; /* glowing effect */
-    transition: 0.3s ease;
-}
-
-.contact-form form .send:hover {
-    background: #0ef; /* 🔸 slightly lighter color on hover */
-    box-shadow: 0 0 10px #0ef,
-                0 0 40px #0ef,
-                0 0 80px #0ef;
-}
-
-
-
-.last-text p{
-    width:100%;
-    text-align: center;
-    padding: 25px 0;
-    background: rgb(7, 85, 91);
-    font-weight: 300;
-    margin-top: 50px;
-}
-.top {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 50px;
-    height: 50px;
-    background: #0ef;
-    color: #081b29;
-    font-size: 25px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    box-shadow: 0 0 5px #0ef,
-    0 0 25px #0ef;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @keyframes slideRight
 {
@@ -871,4 +799,577 @@ body
 .contact-form textarea {
     resize: none;
     height: 220px;
+}
+
+/* Responsive layout adjustments */
+html {
+    scroll-padding-top: 88px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    padding: 11px;
+    border: 1px solid rgba(0, 238, 255, .65);
+    border-radius: 10px;
+    background: transparent;
+    color: #0ef;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.header {
+    min-height: 76px;
+}
+
+.services-list > div {
+    min-width: 0;
+}
+
+.portfolio-content {
+    max-width: 1440px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.contact-form form input,
+.contact-form form textarea {
+    width: 100%;
+}
+
+.contact-form form input,
+.contact-form form textarea,
+.contact-form form .send {
+    min-height: 48px;
+}
+
+.row .layer {
+    height: 0;
+}
+
+.row:focus-within .layer {
+    height: 100%;
+}
+
+.contact-list li,
+.contact-text p,
+.about-text p,
+.home-content p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .header {
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .navbar a {
+        margin-left: 20px;
+        font-size: 22px;
+    }
+
+    .home {
+        gap: 36px;
+        padding-right: 7%;
+        padding-left: 7%;
+    }
+
+    .home-content {
+        flex: 1 1 420px;
+        min-width: 0;
+    }
+
+    .home-img {
+        width: clamp(230px, 30vw, 300px);
+        height: auto;
+        aspect-ratio: 1;
+        flex: 0 0 auto;
+    }
+
+    .about {
+        padding-right: 7%;
+        padding-left: 7%;
+    }
+
+    .skills-container {
+        gap: 20px;
+    }
+
+    .container1 {
+        flex-basis: 360px;
+        padding: 60px 36px;
+    }
+
+    .contact {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+        padding-right: 6%;
+        padding-left: 6%;
+    }
+
+    .contact-text h2 {
+        font-size: clamp(54px, 7vw, 76px);
+    }
+}
+
+@media (max-width: 820px) {
+    html {
+        scroll-padding-top: 76px;
+    }
+
+    .header {
+        min-height: 72px;
+        padding: 12px 6%;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 102;
+        flex: 0 0 auto;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 6% 18px;
+        background: rgba(5, 17, 5, .98);
+        border-top: 1px solid rgba(0, 238, 255, .25);
+        box-shadow: 0 14px 24px rgba(0, 0, 0, .28);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+
+    .navbar.is-open {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .navbar a {
+        min-height: 48px;
+        margin: 0;
+        padding: 10px 4px;
+        font-size: 20px;
+        opacity: 1;
+        animation: none;
+    }
+
+    .home {
+        min-height: 100svh;
+        height: auto;
+        padding: 112px 7% 56px;
+        gap: 34px;
+    }
+
+    .home-content {
+        flex-basis: 100%;
+        max-width: 680px;
+        order: 2;
+    }
+
+    .home-img {
+        width: clamp(190px, 34vw, 260px);
+        margin: 0 auto;
+        order: 1;
+    }
+
+    .home-content h1 {
+        font-size: clamp(40px, 7vw, 56px);
+    }
+
+    .home-content h3 {
+        font-size: clamp(24px, 4vw, 32px);
+    }
+
+    .home-content p {
+        font-size: 18px;
+    }
+
+    .about {
+        gap: 30px;
+        padding: 64px 7%;
+    }
+
+    .about-img,
+    .about-text {
+        flex-basis: 100%;
+    }
+
+    .about-text h2 {
+        font-size: 42px;
+    }
+
+    .about-text h4 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 32px 7%;
+    }
+
+    .sub-title,
+    .main-text h2 {
+        font-size: clamp(40px, 7vw, 54px);
+    }
+
+    .services-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 32px;
+    }
+
+    .services-list div {
+        padding: 28px;
+    }
+
+    .services-list div h2 {
+        font-size: 25px;
+    }
+
+    .skills-container {
+        padding: 0 5%;
+    }
+
+    .container1 {
+        flex-basis: 45%;
+        padding: 44px 24px;
+    }
+
+    .radial-bars {
+        flex-direction: row;
+        gap: 28px 20px;
+    }
+
+    .portfolio-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        padding: 0 6%;
+    }
+
+    .main-text {
+        padding-top: 72px;
+        margin-bottom: 100px;
+    }
+
+    .contact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        margin-top: 64px;
+        padding: 0 7%;
+    }
+
+    .contact-text h2 {
+        text-align: left;
+    }
+
+    .contact-form form .send {
+        width: auto;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 560px) {
+    .header {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .home {
+        padding: 100px 6% 48px;
+        gap: 24px;
+    }
+
+    .home-img {
+        width: min(62vw, 220px);
+    }
+
+    .home-content h1 {
+        font-size: clamp(36px, 10vw, 46px);
+    }
+
+    .home-content h3 {
+        font-size: 23px;
+    }
+
+    .home-content h3:nth-of-type(2) {
+        margin-bottom: 18px;
+    }
+
+    .home-content p,
+    .about-text p,
+    .contact-text p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .home-sci a {
+        width: 42px;
+        height: 42px;
+        margin: 22px 10px 22px 0;
+    }
+
+    .btn-box,
+    .read {
+        min-height: 48px;
+        padding: 13px 22px;
+    }
+
+    .about {
+        padding: 52px 6%;
+    }
+
+    .circle-img {
+        width: min(64vw, 230px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .about-text h2 {
+        font-size: 38px;
+    }
+
+    .about-text h4 {
+        font-size: 20px;
+        line-height: 1.35;
+    }
+
+    .container {
+        padding: 24px 6%;
+    }
+
+    .services-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .services-list div {
+        padding: 28px 25px;
+    }
+
+    .services-list div i {
+        margin-bottom: 16px;
+    }
+
+    .services-list div h2 {
+        font-size: 24px;
+    }
+
+    .skills-container {
+        display: block;
+        padding: 0 6%;
+    }
+
+    .container1 {
+        margin: 0 auto;
+        padding: 42px 10px 24px;
+    }
+
+    .heading1 {
+        font-size: 25px;
+    }
+
+    .radial-bars {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 12px;
+        margin-top: 30px;
+    }
+
+    .radial-bar {
+        width: min(38vw, 140px);
+        height: auto;
+        aspect-ratio: 1;
+        justify-self: center;
+    }
+
+    .radial-bar .text {
+        bottom: -22px;
+        font-size: 13px;
+    }
+
+    .main-text {
+        padding-top: 64px;
+        margin-bottom: 72px;
+    }
+
+    .main-text h2 {
+        line-height: 1.25;
+    }
+
+    .portfolio-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 0 6%;
+        margin-top: 30px;
+    }
+
+    .row img {
+        height: clamp(210px, 62vw, 280px);
+    }
+
+    .layer {
+        padding: 0 16px;
+    }
+
+    .layer p {
+        font-size: 14px;
+    }
+
+    #contact {
+        padding-top: 0;
+        margin-top: 0;
+    }
+
+    .contact {
+        gap: 18px;
+        margin-top: 52px;
+        padding: 0 6%;
+    }
+
+    .contact-text h2 {
+        font-size: 48px;
+    }
+
+    .contact-text h4 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    .contact-icons i {
+        width: 46px;
+        height: 46px;
+        margin: 10px 8px 10px 0;
+        font-size: 24px;
+    }
+
+    .contact-form form input,
+    .contact-form form textarea {
+        padding: 15px;
+        font-size: 16px;
+    }
+
+    .contact-form textarea {
+        height: 180px;
+    }
+
+    .last-text p {
+        padding: 22px 6%;
+        margin-top: 36px;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .top {
+        right: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+.contact-form form .send {
+    display: inline-block;
+    padding: 14px 60px;
+    background: #0ef; /* 🔸 change this to your desired color */
+    border-radius: 40px;
+    font-size: 18px;
+    color: #ffffff; /* text color */
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0;
+    animation: slideTop 1s ease forwards;
+    animation-delay: 2s;
+    box-shadow: 0 0 10px #0ef, 0 0 40px #0ef; /* glowing effect */
+    transition: 0.3s ease;
+}
+
+.contact-form form .send:hover {
+    background: #0ef; /* 🔸 slightly lighter color on hover */
+    box-shadow: 0 0 10px #0ef,
+                0 0 40px #0ef,
+                0 0 80px #0ef;
+}
+
+
+
+.last-text p{
+    width:100%;
+    text-align: center;
+    padding: 25px 0;
+    background: rgb(7, 85, 91);
+    font-weight: 300;
+    margin-top: 50px;
+}
+.top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #0ef;
+    color: #081b29;
+    font-size: 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: 0 0 5px #0ef,
+    0 0 25px #0ef;
 }
